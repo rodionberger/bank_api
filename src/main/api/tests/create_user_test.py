@@ -17,11 +17,11 @@ class TestCreateUser:
         response = api_manager.admin_steps.create_user(create_user_request)
 
 
-        assert create_user_request.username == response.username
-        assert create_user_request.role == response.role
+        assert create_user_request.username == response.username, 'username в запросе отличается от username в ответе'
+        assert create_user_request.role == response.role, 'role в запросе отличается от role в ответе'
 
         user_from_db = User.get_user_by_username(db_session, create_user_request.username)
-        assert user_from_db.username == create_user_request.username
+        assert user_from_db.username == create_user_request.username, 'username в бд отличается от username в запросе'
 
     @pytest.mark.parametrize(
         "username,password",
@@ -39,12 +39,15 @@ class TestCreateUser:
     )
 
 
-    def test_create_user_invalid(self, db_session: Session, username:str, password:str, api_manager: ApiManager):
+    def test_create_user_invalid(self, db_session: Session,
+                                 username:str,
+                                 password:str,
+                                 api_manager: ApiManager):
         create_user_request = CreateUserRequest(username=username, password=password, role="ROLE_USER")
         api_manager.admin_steps.create_invalid_user(create_user_request)
 
         user_from_db = User.get_user_by_username(db_session, create_user_request.username)
-        assert user_from_db is None
+        assert user_from_db is None, 'Запись создалась в бд'
 
 
 
