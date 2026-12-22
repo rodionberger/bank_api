@@ -16,5 +16,6 @@ class TestCreateAccount:
         assert response.balance == 0, 'Аккаунт не создался'
 
         account_from_db = Account.get_account_by_id(db_session, response.id)
+
         assert account_from_db.id == response.id, 'Аккаунт не найден по id'
         assert account_from_db.balance is not None, 'Баланс не заполнен'

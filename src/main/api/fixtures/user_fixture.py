@@ -1,5 +1,3 @@
-import random
-
 import pytest
 from api.models.credit_repay_request import CreditRepayRequest
 from api.models.transfer_account_request import TransferAccountRequest
@@ -30,7 +28,7 @@ def credit_user_request(api_manager):
 def get_account_id(api_manager, create_user_request):
     response = api_manager.user_steps.create_account(create_user_request)
 
-    amount = round(random.uniform(1000, 9000), 2)
+    amount = RandomModelGenerator.generate_amount_for_dep()
     return DepositAccountRequest(
         accountId=response.id,
         amount=amount
@@ -40,7 +38,7 @@ def get_account_id(api_manager, create_user_request):
 def get_account_id_negative(api_manager, create_user_request):
     response = api_manager.user_steps.create_account(create_user_request)
 
-    amount = round(random.uniform(0, 999), 2)
+    amount = RandomModelGenerator.generate_amount_for_dep_negative()
     return DepositAccountRequest(
         accountId=response.id,
         amount=amount
@@ -78,8 +76,8 @@ def transfer_account_negative(api_manager, create_user_request, get_account_id):
 @pytest.fixture
 def credit_account(api_manager, credit_user_request):
     account = api_manager.user_steps.create_account(credit_user_request)
-    amount = round(random.uniform(5000, 15000), 2)
-    term_months = random.randint(1, 60)
+    amount = RandomModelGenerator.generate_amount()
+    term_months = RandomModelGenerator.generate_term_months()
 
     return CreditAccountRequest(
         accountId=account.id,
@@ -91,8 +89,8 @@ def credit_account(api_manager, credit_user_request):
 def credit_account_negative(api_manager, credit_user_request):
     account = api_manager.user_steps.create_account(credit_user_request)
     account_id = account.id
-    amount = round(random.uniform(0, 5000), 2)
-    term_months = random.randint(1, 60)
+    amount = RandomModelGenerator.generate_amount_negative()
+    term_months = RandomModelGenerator.generate_term_months()
 
     return CreditAccountRequest(
         accountId=account_id,
@@ -103,8 +101,8 @@ def credit_account_negative(api_manager, credit_user_request):
 @pytest.fixture
 def credit_repay(api_manager, credit_user_request):
     account = api_manager.user_steps.create_account(credit_user_request)
-    amount = round(random.uniform(5000, 15000))
-    term_months = random.randint(1, 60)
+    amount = RandomModelGenerator.generate_amount()
+    term_months = RandomModelGenerator.generate_term_months()
     credit_account_request_params = CreditAccountRequest(accountId=account.id, amount=amount, termMonths=term_months)
     response_credit_account = api_manager.user_steps.credit_account(credit_user_request, credit_account_request_params)
 
@@ -117,8 +115,8 @@ def credit_repay(api_manager, credit_user_request):
 @pytest.fixture
 def credit_repay_negative(api_manager, credit_user_request):
     account = api_manager.user_steps.create_account(credit_user_request)
-    amount = round(random.uniform(5000, 15000))
-    term_months = random.randint(1, 60)
+    amount = RandomModelGenerator.generate_amount()
+    term_months = RandomModelGenerator.generate_term_months()
     credit_account_request_params = CreditAccountRequest(
         accountId=account.id,
         amount=amount,

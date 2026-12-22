@@ -26,7 +26,6 @@ class TestCreditAccount:
                                  api_manager: ApiManager,
                                  credit_user_request: CreateCreditUserRequest,
                                  credit_account_negative: CreditAccountRequest):
-
         api_manager.user_steps.credit_account_negative(credit_user_request, credit_account_negative)
 
         

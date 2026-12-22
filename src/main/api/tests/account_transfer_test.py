@@ -13,7 +13,6 @@ class TestTransferAccount:
                                    api_manager: ApiManager,
                                    create_user_request: CreateUserRequest,
                                    transfer_account: TransferAccountRequest):
-
         transfer_account_response = api_manager.user_steps.transfer_account(create_user_request, transfer_account)
         assert transfer_account_response.fromAccountIdBalance == 0, 'Баланс после перевода не изменился'
 
@@ -25,8 +24,6 @@ class TestTransferAccount:
                                    api_manager: ApiManager,
                                    create_user_request: CreateUserRequest,
                                    transfer_account_negative: TransferAccountRequest):
-
-
         api_manager.user_steps.transfer_account_negative(create_user_request, transfer_account_negative)
 
         transfer_from_db = Transaction.get_transaction_by_id(db_session, transfer_account_negative.toAccountId)
