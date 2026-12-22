@@ -56,3 +56,23 @@ class RandomModelGenerator:
         elif isinstance(field_type, type):
             return RandomModelGenerator.generate(field_type)
         return None
+
+    @staticmethod
+    def generate_amount() -> int:
+        return random.randint(5000, 15000)
+    
+    @staticmethod
+    def generate_amount_for_dep()-> int:
+        return random.randint(1000, 9000)
+
+    @staticmethod
+    def generate_amount_for_dep_negative() -> int:
+        return random.randint(0, 999)
+
+    @staticmethod
+    def generate_amount_negative():
+        return random.randint(0, 4999)
+
+    @staticmethod
+    def generate_term_months() -> int:
+        return random.randint(1, 60)
